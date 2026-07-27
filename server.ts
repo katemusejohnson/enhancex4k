@@ -134,7 +134,7 @@ async function localUpscale(imageUrl: string): Promise<Buffer> {
   const arrayBuffer = await res.arrayBuffer();
   const inputBuffer = Buffer.from(arrayBuffer);
 
-  const image = sharp(inputBuffer);
+  const image = sharp(inputBuffer).rotate();
   const metadata = await image.metadata();
   const targetWidth = (metadata.width || 512) * 2;
 
